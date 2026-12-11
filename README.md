@@ -44,6 +44,8 @@ Open <http://localhost:3000>. Without a key the site runs on sample data and say
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | ESLint |
 
+Requires Node.js 22 (see `.nvmrc`). CI runs typecheck, lint, tests and build on every push and pull request.
+
 ## Environment variables
 
 | Name | Required | Description |
@@ -108,3 +110,15 @@ Data: [U.S. Energy Information Administration](https://www.eia.gov/opendata/), H
 1. Open the Overview page. If a "Using sample data" banner shows, its message names the cause (missing key, rate limit, outage, or no data).
 2. ERCOT currently reports these EIA fuel codes: `NG`, `WND`, `SUN`, `NUC`, `COL`, `BAT`, `OTH`, `WAT`. The mapping to chart groups lives in `src/lib/fuels.ts`; unknown codes fall into "Battery & other".
 3. Fill the TODO boxes on the Data centers page (ERCOT queue and forecast figures) before publishing.
+
+## Disclaimer
+
+For educational purposes only. Texas Grid Watch is an independent student project and is not affiliated with or endorsed by the EIA or ERCOT. EIA grid data is preliminary and can be revised. Do not use this site for operational, trading or safety decisions.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
