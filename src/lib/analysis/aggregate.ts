@@ -9,6 +9,10 @@ export const MIN_HOURS_PER_DAY = 22;
 /** Years with fewer observed days than this are treated as partial and left out of year-to-year comparisons. */
 export const MIN_DAYS_FOR_COMPLETE_YEAR = 350;
 
+/** A complete year must also have data in its first and last week, so a year still in progress is never mistaken for a full one. */
+const YEAR_START_LATEST = "01-07";
+const YEAR_END_EARLIEST = "12-25";
+
 export interface DemandDay {
   date: string;
   demandMwh: number;
@@ -71,6 +75,8 @@ export function summarizeYears(days: readonly DailyPoint[]): YearSummary[] {
   return [...byYear.entries()]
     .sort(([a], [b]) => a - b)
     .map(([year, list]) => {
+      const dates = list.map((d) => d.date.slice(5));
+      const coversYear = dates.some((d) => d <= YEAR_START_LATEST) && dates.some((d) => d >= YEAR_END_EARLIEST);
       let demandMwh = 0;
       let mixMwh = emptyMix();
       let peakMw = 0;
@@ -88,7 +94,7 @@ export function summarizeYears(days: readonly DailyPoint[]): YearSummary[] {
       return {
         year,
         dayCount: list.length,
-        complete: list.length >= MIN_DAYS_FOR_COMPLETE_YEAR,
+        complete: list.length >= MIN_DAYS_FOR_COMPLETE_YEAR && coversYear,
         demandTwh: demandMwh / 1_000_000,
         peakMw,
         peakAt,

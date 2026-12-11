@@ -81,8 +81,8 @@ export default function AboutPage() {
           </li>
           <li>
             <strong>Daily and yearly totals.</strong> Hourly demand is added up by Central Time day. A day with fewer
-            than 22 hourly readings is dropped. A year with fewer than 350 days of data is treated as incomplete and
-            left out of year-to-year charts.
+            than 22 hourly readings is dropped. A year with fewer than 350 days of data, or with no data in its first or
+            last week, is treated as incomplete and left out of year-to-year charts.
           </li>
           <li>
             <strong>Daily patterns.</strong> For each hour of the day, the average over the last 365 days within the

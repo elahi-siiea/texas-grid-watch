@@ -84,6 +84,29 @@ describe("summarizeYears", () => {
   });
 });
 
+describe("summarizeYears completeness", () => {
+  const daysFrom = (start: string, count: number): DailyPoint[] =>
+    Array.from({ length: count }, (_, i) => {
+      const date = new Date(Date.parse(`${start}T12:00:00Z`) + i * 86_400_000).toISOString().slice(0, 10);
+      return { date, demandMwh: 1, peakMw: 1, peakAt: 0, mixMwh: mix({ gas: 1 }) };
+    });
+
+  it("treats a year that stops in December as incomplete even with 350+ days", () => {
+    const [summary] = summarizeYears(daysFrom("2026-01-01", 354));
+    expect(summary?.dayCount).toBe(354);
+    expect(summary?.complete).toBe(false);
+  });
+
+  it("treats a full year as complete", () => {
+    expect(summarizeYears(daysFrom("2025-01-01", 365))[0]?.complete).toBe(true);
+  });
+
+  it("allows a few missing days inside a year", () => {
+    const days = daysFrom("2025-01-01", 365).filter((_, i) => i !== 100 && i !== 200);
+    expect(summarizeYears(days)[0]?.complete).toBe(true);
+  });
+});
+
 describe("buildHourly", () => {
   it("keeps the most recent window and leaves gaps as null", () => {
     const demand = new Map([[0, 10], [H, 11], [2 * H, 12], [3 * H, 13]]);

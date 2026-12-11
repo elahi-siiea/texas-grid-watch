@@ -74,11 +74,11 @@ EIA endpoints used (all with `facets[respondent][]=ERCO`):
 
 ## Key findings
 
-Computed by this app's own pipeline from live EIA data for ERCOT on 4 November 2026 (data through 3 November). Years are complete calendar years, 2019 to 2025. Numbers will drift slightly as EIA revises data, so re-check them before quoting.
+Computed by this app's own pipeline from live EIA data for ERCOT, last refreshed on 11 December 2026 (history through 10 December). Years are complete calendar years, 2019 to 2025. Numbers will drift slightly as EIA revises data, so re-check them before quoting.
 
 1. **Solar grew from a rounding error to a major source.** Solar generation went from 4.0 TWh in 2019 to 67.4 TWh in 2025 (Trends, chart 1).
 2. **The mix shifted away from gas and coal.** Wind plus solar supplied 37.5% of generation in 2025, up from 21.1% in 2019. Over the same period natural gas fell from 47.3% to 40.9% and coal from 20.4% to 13.0% (Trends, chart 2).
-3. **Peak demand is rising.** The highest hour of demand went from 74.5 GW in 2019 to 83.6 GW in 2025, about 2.2 GW more per year on a straight-line fit. The highest hour in the dataset so far is 91.1 GW, on 22 July 2026, in a year that is not yet complete (Trends, chart 3).
+3. **Peak demand is rising.** The highest hour of demand went from 74.5 GW in 2019 to 83.6 GW in 2025, about 2.2 GW more per year on a straight-line fit. The highest hour in the dataset so far is 91.1 GW, on 22 July 2026, in a year that is not yet complete (Trends, chart 3). Through 10 December, 2026 had already used 484.7 TWh, close to all of 2025's 485.6 TWh.
 4. **Annual demand grew about 4.0% per year.** Electricity use rose from 383.7 TWh in 2019 to 485.6 TWh in 2025 (Data centers page). This data covers the whole grid and cannot say how much of the growth comes from data centers.
 5. **The evening is the hard part of a summer day.** Averaged over 92 summer days, solar peaks around 2 PM at 29.8 GW. Net load (demand minus wind and solar) is lowest around 10 AM at 28.6 GW and reaches 60.0 GW by 9 PM (Daily patterns).
 
@@ -92,7 +92,7 @@ Data: [U.S. Energy Information Administration](https://www.eia.gov/opendata/), H
 - Units: hourly EIA values are MWh per hour, numerically equal to average MW. Charts show MW or GW; yearly totals are TWh.
 - Fuel groups: natural gas, wind, solar, nuclear, coal, and "Battery & other" (hydro, oil, batteries and anything else).
 - Renewable share: wind plus solar divided by total generation. Negative output (batteries charging) is excluded from the total.
-- Daily and yearly totals: days with fewer than 22 hourly demand readings are dropped; years with fewer than 350 days are treated as incomplete and excluded from year-to-year charts.
+- Daily and yearly totals: days with fewer than 22 hourly demand readings are dropped; years with fewer than 350 days, or with no data in their first or last week, are treated as incomplete and excluded from year-to-year charts. A complete year can still be missing a few days (2025 has 363 of 365), so its total can be slightly understated.
 - Hour-of-day averages: the last 365 days, summer = June to August, winter = December to February; missing readings are skipped, not zeroed.
 - Trend line: ordinary least squares through the yearly peaks.
 
